@@ -1,0 +1,306 @@
+/* === ESTILO GLOBAL === */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background-color: #f4f4f4;
+  color: #333;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px;
+}
+
+/* === TÍTULO PRINCIPAL === */
+h1 {
+  font-size: 28px;
+  margin-bottom: 25px;
+  color: #111;
+  text-align: center;
+}
+
+/* === CONTENEDOR DE TESTIMONIOS === */
+.testimonials-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  margin-bottom: 40px;
+  max-width: 1000px;
+}
+
+/* === TARJETA DE TESTIMONIO === */
+.testimonial-card {
+  background-color: #fff;
+  border-radius: 14px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  padding: 20px;
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+/* Variante oscura */
+.testimonial-card.dark {
+  background-color: #1c1c1c;
+  color: #fff;
+}
+
+.testimonial-card p {
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+/* === PERFIL === */
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-info strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.profile-info span {
+  color: #888;
+  font-size: 12px;
+}
+
+.dark .profile-info span {
+  color: #bbb;
+}
+
+/* === TESTIMONIO DESTACADO === */
+.highlight {
+  display: flex;
+  align-items: stretch;
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  width: 640px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  margin-bottom: 40px;
+}
+
+.highlight img {
+  width: 200px;
+  height: auto;
+  object-fit: cover;
+}
+
+.highlight-content {
+  background: #111;
+  color: #fff;
+  padding: 25px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.highlight-content h3 {
+  margin-bottom: 4px;
+  font-size: 18px;
+}
+
+.highlight-content p {
+  font-size: 14px;
+  color: #ccc;
+  line-height: 1.6;
+}
+
+.stars {
+  color: gold;
+  margin-bottom: 6px;
+  font-size: 18px;
+}
+
+/* === CARRUSEL SIN JS === */
+.carousel-container {
+  position: relative;
+  width: 640px;
+  max-width: 95%;
+  margin: 40px auto;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  text-align: center;
+  padding: 40px 20px;
+  overflow: hidden;
+}
+
+/* Ocultar radios */
+input[type="radio"] {
+  display: none;
+}
+
+/* Slides */
+.slides {
+  position: relative;
+  min-height: 250px;
+}
+
+.testimonial-slide {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.6s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 30px;
+}
+
+.testimonial-slide p {
+  font-size: 16px;
+  color: #444;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.testimonial-slide img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  margin-bottom: 10px;
+  border: 2px solid #eee;
+  transition: transform 0.3s ease;
+}
+
+.testimonial-slide img:hover {
+  transform: scale(1.1);
+}
+
+.testimonial-slide span {
+  font-weight: 600;
+  color: #111;
+}
+
+/* Mostrar slide activo */
+#t1:checked ~ .slides .s1,
+#t2:checked ~ .slides .s2,
+#t3:checked ~ .slides .s3,
+#t4:checked ~ .slides .s4 {
+  opacity: 1;
+  position: relative;
+}
+
+/* Flechas */
+.arrows {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  transform: translateY(-50%);
+  padding: 0 20px;
+}
+
+.arrow {
+  font-size: 35px;
+  color: #aaa;
+  cursor: pointer;
+  transition: color 0.3s, transform 0.2s;
+  user-select: none;
+}
+
+.arrow:hover {
+  color: #111;
+  transform: scale(1.1);
+}
+
+/* Dots */
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.dots label {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ccc;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#t1:checked ~ .dots label[for="t1"],
+#t2:checked ~ .dots label[for="t2"],
+#t3:checked ~ .dots label[for="t3"],
+#t4:checked ~ .dots label[for="t4"] {
+  background: #111;
+  transform: scale(1.2);
+}
+
+/* Mostrar solo dos flechas activas */
+#t1:checked ~ .arrows label[for="t4"].prev,
+#t1:checked ~ .arrows label[for="t2"].next {
+  display: block;
+}
+#t2:checked ~ .arrows label[for="t1"].prev,
+#t2:checked ~ .arrows label[for="t3"].next {
+  display: block;
+}
+#t3:checked ~ .arrows label[for="t2"].prev,
+#t3:checked ~ .arrows label[for="t4"].next {
+  display: block;
+}
+#t4:checked ~ .arrows label[for="t3"].prev,
+#t4:checked ~ .arrows label[for="t1"].next {
+  display: block;
+}
+
+.arrows label {
+  display: none;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 700px) {
+  .highlight {
+    flex-direction: column;
+    width: 90%;
+  }
+
+  .highlight img {
+    width: 100%;
+    height: 220px;
+  }
+
+  .carousel-container {
+    width: 90%;
+    padding: 30px 15px;
+  }
+
+  .testimonial-slide p {
+    font-size: 14px;
+  }
+
+  .arrow {
+    font-size: 26px;
+  }
+}
